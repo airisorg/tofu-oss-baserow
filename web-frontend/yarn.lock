@@ -3352,10 +3352,10 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-blockquote/-/extension-blockquote-3.27.4.tgz#203e587610a47d57f45ad176639aca755099a4dd"
   integrity sha512-d1tOHgP3R5cOE+Ot8qL/dkLXRByajgn+j6cCXHqDtmJO2wsK9knmbKQ0SEjbKrU6OgHrTnY/EotNxBEBW9HGoA==
 
-"@tiptap/extension-bold@3.27.4":
-  version "3.27.4"
-  resolved "https://registry.yarnpkg.com/@tiptap/extension-bold/-/extension-bold-3.27.4.tgz#bb871611fc9aaf6669c0711da86f87f0c478d299"
-  integrity sha512-wTtJUUAxCAZ01ICH2DNlOBzzHKRQ1ZST8aRYtIhBPzqEUhnJaKGcjnDB4X49fqPi48iXaPxzhsInDl+rVUujWg==
+"@tiptap/extension-bold@3.35.1":
+  version "3.35.1"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-bold/-/extension-bold-3.35.1.tgz#ac4a26fd16d29fc9db5f4a4a0b70ebdddddc2931"
+  integrity sha512-vnudLhB0HsV9uqLL0xO6mcdMinSKfNpsnlQOu1lUvMGbuIuvHTTJCJjrkvEHyoos2hs5utE1wsWzk7atgAyyFg==
 
 "@tiptap/extension-bubble-menu@3.27.4", "@tiptap/extension-bubble-menu@^3.27.4":
   version "3.27.4"
