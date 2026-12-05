@@ -73,10 +73,6 @@ variable "bucket_name" {
   description = "The files bucket, from the storage component."
 }
 
-variable "bucket_arn" {
-  type        = string
-  description = "The files bucket's ARN, from the storage component."
-}
 
 variable "db_password_arn" {
   type        = string

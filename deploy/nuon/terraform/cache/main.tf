@@ -50,7 +50,7 @@ ephemeral "aws_secretsmanager_secret_version" "auth_token" {
 
 resource "aws_elasticache_replication_group" "app" {
   replication_group_id = local.name
-  description          = "Baserow's cache and task queue"
+  description          = "Baserow cache and task queue"
   engine               = "valkey"
   engine_version       = "8.0"
   parameter_group_name = "default.valkey8"

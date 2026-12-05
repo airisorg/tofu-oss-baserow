@@ -13,11 +13,15 @@ data "aws_caller_identity" "current" {}
 locals {
   name      = "baserow-${var.install_id}"
   log_group = "/ecs/${local.name}"
+  # Built from the name, known before apply, as every ARN the plan shows for a role.
+  app_boundary_arn = "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:policy/${local.name}-app-boundary"
   arn       = "arn:${data.aws_partition.current.partition}"
   account   = data.aws_caller_identity.current.account_id
+  bucket_arn = "${local.arn}:s3:::${var.bucket_name}"
   secrets   = [var.db_password_arn, var.redis_auth_token_arn, var.secret_key_arn, var.jwt_signing_key_arn, var.admin_password_arn]
 
-  # What the task may do at start: pull its image, write its logs, read its secrets.
+  # What the task may do at start: pull its image, write its logs, read its secrets. Every ARN in these policies is
+  # built from names known before apply, so the plan the customer approves shows exactly what each role allows.
   start_statements = [
     {
       Sid      = "EcrLogin"
@@ -35,7 +39,7 @@ locals {
       Sid      = "WriteItsLogs"
       Effect   = "Allow"
       Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-      Resource = "${aws_cloudwatch_log_group.app.arn}:*"
+      Resource = "${local.arn}:logs:${var.region}:${local.account}:log-group:${local.log_group}:*"
     },
     {
       Sid      = "ReadItsSecrets"
@@ -58,13 +62,13 @@ locals {
       Sid      = "ListItsBucket"
       Effect   = "Allow"
       Action   = ["s3:ListBucket"]
-      Resource = var.bucket_arn
+      Resource = local.bucket_arn
     },
     {
       Sid      = "FilesInItsBucket"
       Effect   = "Allow"
       Action   = ["s3:DeleteObject", "s3:GetObject", "s3:GetObjectAcl", "s3:PutObject", "s3:PutObjectAcl"]
-      Resource = "${var.bucket_arn}/*"
+      Resource = "${local.bucket_arn}/*"
     },
   ]
 
@@ -162,7 +166,7 @@ resource "aws_cloudwatch_log_group" "app" {
 # The ceiling for every role this app makes: the install's AWS roles may create a role only with this boundary.
 resource "aws_iam_policy" "app_boundary" {
   name        = "${local.name}-app-boundary"
-  description = "The most any role Baserow's install makes may do."
+  description = "The most any role the Baserow install makes may do."
   policy      = jsonencode({ Version = "2012-10-17", Statement = concat(local.start_statements, local.run_statements) })
 }
 
@@ -179,28 +183,32 @@ locals {
 }
 
 resource "aws_iam_role" "task_execution" {
+  depends_on = [aws_iam_policy.app_boundary]
+
   name                 = "${local.name}-task-exec"
-  description          = "Starts Baserow's task: pulls its image, writes its logs and reads its secrets."
-  permissions_boundary = aws_iam_policy.app_boundary.arn
+  description          = "Starts the Baserow task: pulls its image, writes its logs and reads its secrets."
+  permissions_boundary = local.app_boundary_arn
   assume_role_policy   = local.ecs_tasks_trust
 }
 
 resource "aws_iam_role_policy" "task_execution" {
   name   = "start-baserow"
-  role   = aws_iam_role.task_execution.id
+  role   = aws_iam_role.task_execution.name
   policy = jsonencode({ Version = "2012-10-17", Statement = local.start_statements })
 }
 
 resource "aws_iam_role" "task" {
+  depends_on = [aws_iam_policy.app_boundary]
+
   name                 = "${local.name}-task"
   description          = "Baserow while it runs: keeps files in its own bucket."
-  permissions_boundary = aws_iam_policy.app_boundary.arn
+  permissions_boundary = local.app_boundary_arn
   assume_role_policy   = local.ecs_tasks_trust
 }
 
 resource "aws_iam_role_policy" "task" {
   name   = "run-baserow"
-  role   = aws_iam_role.task.id
+  role   = aws_iam_role.task.name
   policy = jsonencode({ Version = "2012-10-17", Statement = local.run_statements })
 }
 
@@ -210,7 +218,7 @@ resource "aws_security_group" "service" {
   vpc_id      = var.vpc_id
 
   ingress {
-    description     = "Baserow's port, from the load balancer"
+    description     = "Baserow port 80, from the load balancer"
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"

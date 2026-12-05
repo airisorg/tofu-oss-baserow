@@ -26,7 +26,6 @@ db_clients_security_group_id    = "{{.nuon.components.database.outputs.db_client
 cache_address                   = "{{.nuon.components.cache.outputs.address}}"
 cache_clients_security_group_id = "{{.nuon.components.cache.outputs.cache_clients_security_group_id}}"
 bucket_name                     = "{{.nuon.components.storage.outputs.bucket_name}}"
-bucket_arn                      = "{{.nuon.components.storage.outputs.bucket_arn}}"
 db_password_arn                 = "{{.nuon.install_stack.outputs.db_password_arn}}"
 redis_auth_token_arn            = "{{.nuon.install_stack.outputs.redis_auth_token_arn}}"
 secret_key_arn                  = "{{.nuon.install_stack.outputs.secret_key_arn}}"
