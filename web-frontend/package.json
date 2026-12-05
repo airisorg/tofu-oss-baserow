@@ -130,7 +130,7 @@
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/test-utils": "^4.3.2",
-    "@nuxtjs/storybook": "10.0.3",
+    "@nuxtjs/storybook": "10.0.4",
     "@storybook/addon-designs": "^11.1.0",
     "@storybook/addon-docs": "10.0.2",
     "@storybook/addon-links": "10.0.2",
