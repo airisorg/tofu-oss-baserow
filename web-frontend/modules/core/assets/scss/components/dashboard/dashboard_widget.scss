@@ -1,0 +1,339 @@
+.dashboard-widget {
+  border: 1px solid $palette-neutral-200;
+  background-color: $palette-neutral-0;
+  box-shadow: 0 1px 2px 0 rgba(7, 8, 16, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    border-color 100ms ease,
+    background-color 100ms ease;
+
+  @include rounded($rounded-md);
+}
+
+.dashboard-widget > .dashboard-summary-widget,
+.dashboard-widget > .dashboard-chart-widget {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dashboard-widget-board__fallback {
+  width: 100%;
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.dashboard-widget-grid__loading {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  background-color: rgba($palette-neutral-0, 0.8);
+}
+
+.dashboard-widget-grid__loading-spinner {
+  @include loading(32px);
+}
+
+.dashboard-widget-grid__loading-label {
+  color: $palette-neutral-700;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.dashboard-widget-grid > .dashboard-widget-grid__loading--overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  min-height: 0;
+}
+
+.dashboard-widget .widget__header-main {
+  flex: 1 1 auto;
+}
+
+.dashboard-widget
+  .widget__header-title-wrapper:has(
+    .dashboard-widget__configuration-status,
+    .dashboard-widget__filter-status
+  ) {
+  gap: 6px;
+}
+
+.dashboard-widget__filter-status,
+.dashboard-widget__configuration-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.dashboard-widget__filter-status {
+  color: $palette-neutral-600;
+  cursor: default;
+}
+
+.dashboard-widget__configuration-status {
+  color: $palette-red-600;
+}
+
+.dashboard-widget__filter-status--values {
+  gap: 4px;
+  max-width: 160px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: $palette-blue-50;
+  color: $palette-blue-800;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-widget__filter-values {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-widget--filter-target {
+  border: 1.5px dashed $palette-blue-400;
+}
+
+.dashboard-widget--selected {
+  border: 1.5px solid $palette-blue-500;
+}
+
+.dashboard-widget--selectable {
+  &:not(.dashboard-widget--layout-editable):hover {
+    cursor: pointer;
+  }
+}
+
+.dashboard-widget__loading {
+  min-height: 122.4px;
+  position: relative;
+
+  &::after {
+    @include loading;
+    @include absolute(50%, 50%, auto, auto);
+
+    content: '';
+    visibility: visible;
+    margin-top: -6px;
+    margin-right: -6px;
+  }
+}
+
+.dashboard-widget__name {
+  @include elevation($elevation-low);
+  @include absolute(-37px, auto, auto, 0);
+  @include rounded(80px);
+
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: 0.2px;
+  background-color: $palette-blue-500;
+  color: $white;
+  cursor: default;
+  padding: 4px 8px;
+  z-index: 1;
+}
+
+.dashboard-widget--layout-editable .widget__header {
+  cursor: move;
+}
+
+.dashboard-widget--layout-editable .widget__header-context-menu {
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-widget:has(.widget__header-context-menu)
+    .widget__header-context-menu {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 100ms ease;
+  }
+
+  .dashboard-widget:has(.widget__header-context-menu):hover
+    .widget__header-context-menu,
+  .dashboard-widget:has(.widget__header-context-menu):focus-within
+    .widget__header-context-menu {
+    pointer-events: auto;
+    opacity: 1;
+  }
+}
+
+body.dashboard-widget-grid--resizing,
+body.dashboard-widget-grid--resizing * {
+  cursor: se-resize !important;
+  user-select: none;
+}
+
+.vgl-item--dragging .dashboard-widget--layout-editable,
+.dashboard-widget--layout-editable:has(.widget__header:hover):not(
+    :has(.widget__header-context-menu:hover)
+  ) {
+  border-style: dashed;
+  border-color: $palette-neutral-500;
+  background-color: $palette-neutral-50;
+}
+
+.dashboard-widget-grid__item--snap-resizing
+  .dashboard-widget.dashboard-widget--layout-editable {
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: $palette-blue-500;
+  background-color: $palette-blue-50;
+}
+
+.dashboard-widget-grid {
+  --dashboard-widget-grid-columns: 6;
+  --dashboard-widget-grid-gap: 16px;
+  --dashboard-widget-grid-row-height: 24px;
+  --grid-gap: var(--dashboard-widget-grid-gap);
+
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+
+  .vgl-layout {
+    --vgl-placeholder-opacity: 0;
+    --vgl-placeholder-z-index: 3;
+    --vgl-item-resizing-z-index: 4;
+    --vgl-item-resizing-opacity: 100%;
+    --vgl-item-dragging-z-index: 4;
+    --vgl-resizer-size: 20px;
+
+    width: calc(100% + var(--grid-gap) + var(--grid-gap));
+    top: calc(0px - var(--grid-gap));
+    left: calc(0px - var(--grid-gap));
+    margin-bottom: calc(0px - var(--grid-gap));
+  }
+
+  .vgl-item__resizer {
+    color: $palette-neutral-600;
+
+    &::before {
+      inset: auto 2px 2px auto;
+      width: 16px;
+      height: 16px;
+      border: 0;
+      background-color: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 14.5L14.5 1.5M6.5 14.5L14.5 6.5M11.5 14.5L14.5 11.5' fill='none' stroke='black' stroke-width='1' stroke-linecap='butt' stroke-linejoin='miter'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+  }
+
+  // A widget added to a ready grid appears in its place instead of sliding in
+  // from the grid's origin.
+  .dashboard-widget-grid__item--placing {
+    transition: none;
+  }
+
+  &:not(.dashboard-widget-grid--layout-ready) {
+    min-height: 240px;
+
+    .vgl-layout,
+    .vgl-item {
+      transition: none;
+    }
+
+    .vgl-layout {
+      visibility: hidden;
+    }
+  }
+
+  &:has(.vgl-item--dragging) .vgl-item--placeholder {
+    @include rounded($rounded-md);
+
+    background-color: rgba($palette-blue-500, 0.16);
+    box-shadow: inset 0 0 0 1px rgba($palette-blue-500, 0.65);
+    opacity: 1;
+  }
+
+  &__item--snap-resizing.vgl-item--resizing {
+    width: var(--dashboard-widget-grid-resize-width) !important;
+    height: var(--dashboard-widget-grid-resize-height) !important;
+  }
+
+  &__item--snap-resizing .vgl-item__resizer {
+    color: $palette-blue-500;
+  }
+
+  .vgl-item:has(> .dashboard-widget--plain) > .vgl-item__resizer {
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+
+    &::before {
+      inset: 0;
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .vgl-item:has(.dashboard-text-filter-widget .dropdown__items:not(.hidden)) {
+    z-index: 2;
+  }
+
+  .dashboard-widget-grid__item--compact:has(> .dashboard-widget--plain)
+    > .vgl-item__resizer {
+    right: 4px;
+    bottom: 10px;
+  }
+}
+
+.dashboard-widget.dashboard-widget--plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+// While the dashboard is edited, the controls of a widget can't be used: a
+// click goes through them and selects the widget. Its label and other content
+// still take the pointer, so they keep working as a drag handle.
+.dashboard-widget__content--locked {
+  cursor: pointer;
+
+  :is(input, textarea, select, button, a, .form-input, .dropdown) {
+    pointer-events: none;
+  }
+
+  // The actions the widget is given, like its context menu, stay usable.
+  .dashboard-widget__actions,
+  .dashboard-widget__actions * {
+    pointer-events: auto;
+  }
+}
+
+.dashboard-widget__refreshing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba($palette-neutral-900, 0.06);
+  pointer-events: none;
+
+  &::after {
+    @include loading(12px);
+
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+  }
+}

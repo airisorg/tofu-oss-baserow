@@ -1,0 +1,268 @@
+{
+    "automationWorkflow": {
+        "title": "Workflow"
+    },
+    "automationWelcomeGuidedTourStep": {
+        "title": "Willkommen bei Baserow Automatisierungen!",
+        "content": "Machen wir eine kurze Tour. Sie sehen, wie Sie Auslöser einrichten, Aktionen hinzufügen, Ihren Workflow testen und veröffentlichen — ganz ohne Programmierung."
+    },
+    "automationGraphGuidedTourStep": {
+        "title": "Verwalten Sie hier Ihren Workflow-Graphen",
+        "content": "Erstellen Sie hier einen Auslöser und Aktionen, um festzulegen, was der Workflow tun soll. Wählen Sie einen Auslöser oder eine Aktion aus, um ihn bzw. sie im Seitenpanel zu konfigurieren."
+    },
+    "automationTestRunGuidedTourStep": {
+        "title": "Testen Sie Ihren Workflow",
+        "content": "Wenn Sie bereit sind, starten Sie einen Testlauf, um Ihren Workflow in Aktion zu sehen. Der Auslöser wird einmal ausgeführt, um eine vollständige Ausführung zu simulieren."
+    },
+    "automationHistoryGuidedTourStep": {
+        "title": "Workflow-Verlauf anzeigen",
+        "content": "Verwenden Sie das Verlaufsfenster, um vergangene Testläufe und veröffentlichte Ausführungen zu überprüfen. Es ist eine gute Möglichkeit, Fehler zu beheben oder Ergebnisse zu bestätigen, und Sie können hier auch einen noch laufenden Durchlauf abbrechen."
+    },
+    "automationPublishGuidedTourStep": {
+        "title": "Veröffentlichen Sie Ihren Workflow",
+        "content": "Sobald Sie Ihre Konfiguration getestet und verfeinert haben, veröffentlichen Sie Ihren Workflow, um ihn zu aktivieren. Der Auslöser wird dann automatisch nach Zeitplan ausgeführt."
+    },
+    "automationWorkflowStateGuidedTourStep": {
+        "title": "Workflow-Zustand steuern",
+        "content": "Von hier aus können Sie Ihren Workflow jederzeit pausieren oder fortsetzen. Sie haben stets die Kontrolle darüber, ob er aktiv oder deaktiviert ist."
+    },
+    "automationDocsGuidedTourStep": {
+        "title": "Dokumentation durchsuchen",
+        "content": "Wenn Sie einmal nicht weiterkommen oder mehr lernen möchten, klicken Sie auf die hervorgehobene Schaltfläche für ausführliche Anleitungen und FAQs zum Erstellen von Automatisierungen in Baserow."
+    },
+    "sidebarComponentAutomation": {
+        "createAutomationWorkflow": "Neuer Workflow"
+    },
+    "createAutomationWorkflowModal": {
+        "header": "Workflow erstellen",
+        "submit": "Workflow hinzufügen"
+    },
+    "automationWorkflowForm": {
+        "defaultName": "Workflow",
+        "nameTitle": "Name",
+        "nameSubtitle": "Eindeutiger Name des Workflows",
+        "namePlaceholder": "Namen eingeben..."
+    },
+    "duplicateAutomationWorkflowJobType": {
+        "name": "Automatisierungs-Workflow duplizieren",
+        "duplicating": "Duplizieren",
+        "duplicatedTitle": "Workflow dupliziert"
+    },
+    "trashType": {
+        "workflow": "Workflow",
+        "automation": "Automatisierung"
+    },
+    "generalSettings": {
+        "titleOverview": "Allgemein",
+        "nameLabel": "Name der Automatisierung",
+        "notificationLabel": "Benachrichtigungen",
+        "notificationCheckboxLabel": "Benachrichtigt werden, wenn diese Automatisierung fehlschlägt",
+        "cantUpdateAutomationTitle": "Automatisierung konnte nicht aktualisiert werden",
+        "cantUpdateAutomationDescription": "Entschuldigung, die Automatisierung konnte nicht aktualisiert werden."
+    },
+    "workflowGeneralSettings": {
+        "titleOverview": "Workflow-Einstellungen",
+        "nameLabel": "Workflow-Name",
+        "descriptionLabel": "Beschreibung",
+        "descriptionPlaceholder": "Wofür ist dieser Workflow gedacht?",
+        "descriptionHelp": "Wird allen angezeigt, die diesen Workflow öffnen können. Markdown wird unterstützt.",
+        "workflowDisabledRecipientsLabel": "Benachrichtigungsempfänger",
+        "workflowDisabledRecipientsHelp": "Diese Arbeitsbereichsmitglieder erhalten eine In-App-Benachrichtigung, wenn dieser Workflow automatisch deaktiviert wird.",
+        "selectWorkflowDisabledRecipients": "Empfänger auswählen",
+        "noWorkflowDisabledRecipients": "Keine Empfänger ausgewählt.",
+        "cantUpdateWorkflowTitle": "Workflow konnte nicht aktualisiert werden",
+        "cantUpdateWorkflowDescription": "Entschuldigung, der Workflow konnte nicht aktualisiert werden."
+    },
+    "workflowDisabledNotification": {
+        "body": "Der Workflow {name} wurde deaktiviert."
+    },
+    "integrationSettings": {
+        "title": "Integrationen",
+        "noIntegrationMessage": "Sie haben noch keine Integrationen erstellt. Diese können hinzugefügt werden, indem Sie eine Datenquelle, Aktion oder Benutzer-Authentifizierung hinzufügen.",
+        "integrationMessage": "Sie können neue Integrationen erstellen, indem Sie eine Datenquelle, Aktion oder Benutzer-Authentifizierung hinzufügen."
+    },
+    "automationHeader": {
+        "untrustedContentWarning": "Knoten mit benutzerdefiniertem Code sind blockiert. Prüfen Sie den Importbericht, bevor Sie den Inhalten dieses Workflows vertrauen.",
+        "startTestRun": "Testlauf starten",
+        "stopTestRun": "Testlauf stoppen",
+        "publishBtn": "Veröffentlichen",
+        "settingsBtn": "Einstellungen",
+        "historyBtn": "Verlauf",
+        "docsBtn": "Dokumentation",
+        "descriptionBtn": "Beschreibung",
+        "switchLabelDraft": "Entwurf",
+        "switchLabelDisabled": "Deaktiviert",
+        "switchLabelPaused": "Pausiert",
+        "switchLabelLive": "Aktiv",
+        "lastPublished": "Zuletzt veröffentlicht"
+    },
+    "dataProviderType": {
+        "currentIteration": "Aktuelle Iteration",
+        "currentNode": "Dieser Knoten",
+        "item": "Element",
+        "previousNode": "Vorheriger Knoten",
+        "requiresTesting": "Test erforderlich"
+    },
+    "nodeSidePanel": {
+        "labelTitle": "Bezeichnung",
+        "notePlaceholder": "Wofür ist dieser Schritt gedacht?"
+    },
+    "nodeErrorHandlingForm": {
+        "title": "Fehlerbehandlung",
+        "onFailureLabel": "Bei einem Fehler",
+        "stop": "Stoppen",
+        "retry": "Erneut versuchen",
+        "conditionLabel": "Bedingung",
+        "conditionHelp": "Wird nach jedem Versuch anhand des Ergebnisses dieses Knotens geprüft. Ist sie wahr, gilt der Versuch als fehlgeschlagen und der Knoten wird erneut ausgeführt, zum Beispiel wenn eine HTTP-Anfrage einen bestimmten Statuscode zurückgibt.",
+        "conditionPlaceholder": "get('current_node.status_code') = 429",
+        "retriesLabel": "Wiederholungsversuche"
+    },
+    "historySidePanel": {
+        "title": "Verlauf",
+        "noRunsTitle": "Noch keine Ausführungen",
+        "noRunsDescription": "Wenn dieser Workflow ausgeführt wurde, werden die Ergebnisse hier angezeigt.",
+        "statusStarted": "Wird ausgeführt...",
+        "statusSuccess": "Erfolgreich ausgeführt",
+        "statusError": "Ausführung fehlgeschlagen",
+        "statusCancelled": "Abgebrochen",
+        "statusSuccessBadge": "Abgeschlossen",
+        "statusErrorBadge": "Fehlgeschlagen",
+        "statusSkippedBadge": "Übersprungen",
+        "statusRetriedBadge": "Wiederholt",
+        "statusWaitingBadge": "Wartet",
+        "statusRunningBadge": "Wird ausgeführt",
+        "statusCancelledBadge": "Abgebrochen",
+        "waitingUntil": "Wartet bis {time}",
+        "statusDisabled": "Von Baserow deaktiviert",
+        "startedBy": "Gestartet von {name}",
+        "successfulRuns": "Erfolgreiche Ausführungen",
+        "completedInSeconds": "In {s} Sekunden abgeschlossen.",
+        "completedInLessThanSecond": "In weniger als 1 Sekunde abgeschlossen.",
+        "running": "Läuft seit {at}s",
+        "cancelRun": "Diesen Workflow-Durchlauf abbrechen",
+        "cancelling": "Dieser Durchlauf wird abgebrochen. Er stoppt, sobald der aktuelle Knoten abgeschlossen ist.",
+        "cancellationAlreadyRequestedTitle": "Abbruch bereits angefordert",
+        "cancellationAlreadyRequested": "Jemand anderes hat den Abbruch dieses Durchlaufs bereits angefordert. Er stoppt, sobald der aktuelle Knoten abgeschlossen ist.",
+        "failedRuns": "Fehlgeschlagene Ausführungen",
+        "errorHideDetails": "Details ausblenden",
+        "errorShowDetails": "Details anzeigen",
+        "runNumber": "Ausführung {n}",
+        "retryNumber": "Wiederholungsversuch {n}",
+        "runCount": "{n} Ausführungen",
+        "testRun": "Test",
+        "showResult": "Ergebnis anzeigen"
+    },
+    "nodeType": {
+        "triggerDeletionError": "Auslöser können nicht gelöscht, sondern nur ersetzt werden.",
+        "localBaserowCreateRowLabel": "Eine Zeile in {tableName} erstellen",
+        "localBaserowUpdateRowLabel": "Eine Zeile in {tableName} aktualisieren",
+        "localBaserowDeleteRowLabel": "Zeilen in {tableName} löschen",
+        "localBaserowGetRowLabel": "Eine Zeile in {tableName} lesen",
+        "localBaserowListRowsLabel": "Zeilen in {tableName} auflisten",
+        "localBaserowAggregateRowsLabel": "Zeilen in {tableName} zusammenfassen",
+        "httpRequestLabel": "Eine HTTP-Anfrage senden",
+        "smtpEmailLabel": "Eine E-Mail senden",
+        "routerLabel": "1 von {edgeCount} Verzweigungen folgen",
+        "routerHistoryLabel": "{label} ({edge})",
+        "gotoNodeLabel": "Gehe zu Knoten",
+        "gotoNodeLabelWithDestination": "Gehe zu Knoten → {destination}",
+        "gotoHistoryLabel": "{label} → {destination}",
+        "responseLabel": "Antwort",
+        "iterationLabel": "Über Elemente iterieren",
+        "iteratorAliases": "Schleife, For-Schleife, für jedes, wiederholen, iterieren, loop, for loop, for each, repeat, iterate",
+        "gotoAliases": "While-Schleife, wiederholen bis, Schleife, erneut versuchen, springen, zurück, while loop, repeat until, loop, retry, jump, back",
+        "waitNodeLabel": "Warten",
+        "waitAliases": "Verzögerung, schlafen, Pause, Timer, delay, sleep, pause, timer",
+        "defaultEdgeLabelFallback": "Standard",
+        "routerWithOutputNodesDeleteError": "Kann nicht gelöscht werden, bis seine {outputCount} Ausgabeknoten entfernt sind.",
+        "routerWithOutputNodesReplaceError": "Kann nicht ersetzt werden, bis seine {outputCount} Ausgabeknoten entfernt sind.",
+        "iteratorWithChildrenNodesDeleteError": "Kann nicht gelöscht werden, bis seine untergeordneten Knoten entfernt sind.",
+        "iteratorWithChildrenNodesReplaceError": "Kann nicht ersetzt werden, bis seine untergeordneten Knoten entfernt sind.",
+        "periodicTriggerLabel": "Periodischer Auslöser",
+        "aiAgent": "KI-Prompt",
+        "slackWriteMessageName": "Eine Slack-Nachricht senden",
+        "slackWriteMessageLabel": "Eine Nachricht an #{channel} senden",
+        "localBaserowFieldsUpdatedLabel": "{fieldName} wird in {tableName} aktualisiert",
+        "localBaserowFieldsUpdatedMultipleLabel": "Werte von {count} Feldern werden in {tableName} aktualisiert",
+        "localBaserowFieldsUpdatedNoFieldLabel": "Werte bestimmter Felder werden in einer Tabelle aktualisiert",
+        "localBaserowCreateRowsLabel": "Mehrere Zeilen in {tableName} erstellen",
+        "localBaserowUpdateRowsLabel": "Mehrere Zeilen in {tableName} aktualisieren",
+        "csvFileReaderLabel": "Eine CSV-Datei lesen",
+        "startWorkflowLabel": "{workflowName} starten"
+    },
+    "workflowNode": {
+        "actionDelete": "Löschen",
+        "actionReplace": "Ersetzen",
+        "actionDuplicate": "Duplizieren",
+        "actionConfigure": "Konfigurieren",
+        "beforeLabelTrigger": "Startet wenn",
+        "beforeLabelAction": "Dann",
+        "beforeLabelCondition": "Wenn Bedingung erfüllt ist",
+        "beforeLabelConditionDefault": "Wenn keine Bedingung(en) erfüllt sind",
+        "beforeLabelRepeat": "Für jedes Element",
+        "moreEdit": "Bearbeiten",
+        "moreReplace": "Ersetzen",
+        "nodeOptions": "Knotenoptionen",
+        "displayLabelDebug": "ID: {id} | Vorh.: {previousNodeId} | {outputUid}",
+        "moreDuplicate": "Duplizieren",
+        "gotoMarkerSource": "Springt zu Markierung {marker}",
+        "gotoMarkerDestination": "Ziel der Markierung {marker}"
+    },
+    "workflowAddNode": {
+        "displayTitle": "Automatisierungsknoten erstellen"
+    },
+    "workflowNodeContext": {
+        "searchPlaceholderTrigger": "Nach einem Ereignis suchen...",
+        "searchPlaceholderActions": "Nach Aktionen suchen...",
+        "noResults": "Keine Ergebnisse gefunden"
+    },
+    "nodeRecipe": {
+        "groupLabel": "Rezepte",
+        "forLoopName": "For-Schleife",
+        "forLoopDescription": "Fügt einen Iterator hinzu, der seine untergeordneten Knoten 5-mal ausführt. Ändern Sie den Bereich, um mehr oder weniger Durchläufe zu erhalten.",
+        "forLoopAliases": "Schleife, für jedes, wiederholen, iterieren, loop, for each, repeat, iterate",
+        "forLoopIteratorLabel": "5-mal wiederholen",
+        "whileLoopName": "While-Schleife",
+        "whileLoopDescription": "Fügt einen Knoten „Liste der Zeilen“ und einen Knoten „Gehe zu“ hinzu, der zurückspringt, solange Zeilen gefunden werden. Fügen Sie dazwischen Knoten hinzu, die diese Zeilen ändern, sonst endet die Schleife nie.",
+        "whileLoopAliases": "Schleife, wiederholen bis, bis, erneut versuchen, loop, repeat until, until, retry",
+        "whileLoopListRowsLabel": "Zu verarbeitende Zeilen suchen",
+        "whileLoopGotoLabel": "Wiederholen, solange Zeilen gefunden werden",
+        "nodesLeftTitle": "Rezept teilweise hinzugefügt",
+        "nodesLeftMessage": "Das Rezept {recipe} konnte nicht vollständig hinzugefügt werden, und die bereits hinzugefügten Knoten konnten nicht entfernt werden. Mit „Rückgängig“ werden sie entfernt, oder löschen Sie sie aus dem Workflow."
+    },
+    "serviceType": {
+        "periodicTrigger": "Periodischer Auslöser",
+        "periodicTriggerDescription": "Löst den Workflow periodisch in festgelegten Intervallen aus",
+        "periodicTriggerTriggeredAt": "Ausgelöst am",
+        "errorIntervalMissing": "Ein Intervall ist erforderlich.",
+        "coreHTTPTrigger": "HTTP-Auslöser",
+        "coreHTTPTriggerDescription": "HTTP-Anfragen empfangen, um Workflows auszulösen",
+        "coreManualTrigger": "Manueller Auslöser",
+        "coreManualTriggerDescription": "Startet nur, wenn eine andere Workflow-Aktion diesen Workflow startet",
+        "responseLabel": "Antwort"
+    },
+    "workflowEditor": {
+        "chooseEvent": "Ein Ereignis auswählen..."
+    },
+    "simulateDispatch": {
+        "sampleDataLabel": "Ausgabe",
+        "triggerNodeAwaitingEvent": "Der Knoten wartet. Bitte lösen Sie das Ereignis manuell aus, um die Nutzlast zu füllen und den Test abzuschließen.",
+        "simulationInProgress": "Knotentest wird ausgeführt...",
+        "errorNodeNotConfigured": "Der Knoten muss konfiguriert sein, bevor er getestet werden kann.",
+        "errorPreviousNodeNotConfigured": "Der vorherige Knoten \"{node}\" muss konfiguriert sein.",
+        "errorPreviousNodesNotTested": "Der vorherige Knoten \"{node}\" muss zuerst getestet werden.",
+        "buttonLabelTest": "Knoten testen",
+        "buttonLabelTestAgain": "Knoten erneut testen",
+        "testNodeDescription": "Testen Sie diesen Knoten, um zu bestätigen, dass die Konfiguration korrekt ist. Daten aus diesem Test können in späteren Schritten verwendet werden.",
+        "buttonLabelShowPayload": "Nutzlast anzeigen",
+        "buttonLabelShowError": "Fehler anzeigen",
+        "sampleDataModalTitle": "Nutzlast für {nodeLabel}",
+        "sampleDataModalSubTitle": "JSON-Nutzlast",
+        "sampleDataCopy": "Kopieren",
+        "errorOccurred": "Ein Fehler ist aufgetreten...",
+        "sampleDataCopied": "Nutzlast in die Zwischenablage kopiert"
+    },
+    "lastViewedItemType": {
+        "automationWorkflow": "Workflow"
+    }
+}

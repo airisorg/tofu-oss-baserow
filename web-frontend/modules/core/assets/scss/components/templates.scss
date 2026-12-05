@@ -1,0 +1,29 @@
+.templates-modal .modal__box--full-screen {
+  top: 16px;
+  bottom: 16px;
+  overflow: hidden;
+
+  .modal__actions {
+    top: 14px;
+    right: 16px;
+    z-index: $z-index-layout-col-3 + 1;
+  }
+
+  // Leaves room for the close button of the modal.
+  .templates__body .header {
+    padding-right: 40px;
+  }
+}
+
+.templates-page {
+  @include absolute(0);
+
+  background-color: $palette-neutral-0;
+}
+
+.templates__body {
+  @include absolute(0);
+
+  background-color: $palette-neutral-25;
+  overflow: hidden;
+}

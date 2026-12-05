@@ -1,0 +1,99 @@
+{
+    "dashboard": {
+        "descriptionPlaceholder": "Opis",
+        "addWidget": "Dodaj widżet",
+        "widgetsLoading": "Trwa ładowanie pulpitu...."
+    },
+    "dashboardHeader": {
+        "doneEditing": "Zakończono edycję"
+    },
+    "emptyDashboard": {
+        "title": "Na pulpicie nie ma jeszcze żadnych widżetów",
+        "subtitle": "Zacznij od dodania widżetu.",
+        "addWidget": "Dodaj widżet"
+    },
+    "dashboardHeaderMenuItems": {
+        "editMode": "Tryb edycji"
+    },
+    "createWidgetModal": {
+        "title": "Dodaj nowy widżet"
+    },
+    "widget": {
+        "fixConfiguration": "Popraw konfigurację"
+    },
+    "summaryWidget": {
+        "name": "Podsumowanie"
+    },
+    "emptyDashboardSidebar": {
+        "title": "Nie wybrano żadnego elementu",
+        "message": "Kliknij jakiś element, żeby zobaczyć szczegóły."
+    },
+    "widgetSettings": {
+        "title": "Tytuł",
+        "description": "Opis"
+    },
+    "aggregateRowsDataSourceForm": {
+        "data": "Dane",
+        "sourceFieldLabel": "Źródło",
+        "viewFieldLabel": "Widok",
+        "notSelected": "Nie wybrano",
+        "aggregationFieldLabel": "Pole",
+        "aggregationTypeLabel": "Podsumowanie"
+    },
+    "widgetContext": {
+        "delete": "Usuń"
+    },
+    "trashType": {
+        "widget": "widżet"
+    },
+    "lastViewedItemType": {
+        "dashboard": "Pulpit"
+    },
+    "shareDashboardLink": {
+        "shareDashboard": "Udostępnij pulpit",
+        "notSharedTitle": "Ten pulpit nie jest jeszcze udostępniony",
+        "notSharedText": "Prywatny link do udostępniania umożliwia przeglądanie danych zawartych na tym pulpicie.",
+        "createPrivateLink": "Utwórz prywatny link",
+        "sharedTitle": "Ten pulpit jest obecnie udostępniony za pośrednictwem prywatnego linku",
+        "sharedDescription": "Użytkownicy posiadający link mogą wyświetlić ten pulpit.",
+        "copyURL": "Skopiuj URL",
+        "generateNewUrl": "Wygeneruj nowy URL",
+        "disableLink": "Dezaktywuj udostępniony link",
+        "restrictWithPassword": "Ogranicz dostęp przy pomocy hasła",
+        "passwordProtected": "Dostęp wymaga użycia hasła",
+        "changePassword": "Zmień hasło"
+    },
+    "dashboardRotateSlugModal": {
+        "title": "Odświeżyć URL pulpitu {dashboardName}?",
+        "refreshWarning": "Po odświeżeniu zostanie wygenerowany nowy URL i poprzedni nie będzie już działał. Oznacza to, że nikt, komu udostępniłeś ten URL, nie będzie miał dostępu do tego pulpitu.",
+        "generateNewUrl": "Wygeneruj nowy URL",
+        "success": "Nowy URL został wygenerowany"
+    },
+    "dashboardEnablePasswordModal": {
+        "title": "Wprowadź hasło",
+        "description": "Dostęp do linku będzie możliwy po wprowadzeniu hasła. Hasło to musi składać się z co najmniej 8 znaków. Hasło zostanie zapisane w postaci zaszyfrowanej.",
+        "setPassword": "Ustaw hasło",
+        "changeTitle": "Zmień hasło",
+        "changeDescription": "Po zmianie hasła poprzednie nie będzie działać. Hasło musi składać się z co najmniej 8 znaków. Hasło zostanie zapisane w postaci zaszyfrowanej.",
+        "changePassword": "Zmień hasło",
+        "placeholder": "Hasło"
+    },
+    "dashboardDisablePasswordModal": {
+        "title": "Wyłączyć ochronę hasłem dla tego linku?",
+        "description": "Po wyłączeniu hasło zostanie usunięte i nie będzie możliwe jego odzyskanie.",
+        "disable": "Wyłącz"
+    },
+    "publicDashboard": {
+        "noWidgets": "Na tym pulpicie nie ma jeszcze żadnych widżetów.",
+        "reportAbuse": "Zgłoś nadużycia"
+    },
+    "publicDashboardAuth": {
+        "title": "Wymagane jest hasło",
+        "description": "Aby uzyskać dostęp do tej strony, musisz podać hasło.",
+        "passwordLabel": "Hasło",
+        "passwordPlaceholder": "Hasło...",
+        "continue": "Kontynuuj",
+        "incorrectPasswordTitle": "Niewłaściwe hasło",
+        "incorrectPasswordText": "Podane hasło jest niewłaściwe."
+    }
+}

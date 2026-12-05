@@ -1,0 +1,551 @@
+$tree-group-duration: 250ms;
+$tree-group-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+.tree {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  &:not(:last-child) {
+    margin-bottom: 8px;
+  }
+
+  .tree__item & {
+    padding-left: 8px;
+    margin-top: 6px;
+  }
+}
+
+.tree__item {
+  @extend %first-last-no-margin;
+
+  position: relative;
+  margin: 2px 0;
+
+  @include rounded($rounded-md);
+
+  .sidebar__section--workspace & {
+    margin-block: 0;
+  }
+
+  &.active {
+    background-color: rgba($palette-neutral-1300, 0.04);
+  }
+
+  &.tree__item--loading::after {
+    content: ' ';
+
+    @include loading(14px);
+    @include absolute(8px, 9px, auto, auto);
+  }
+}
+
+%tree-size {
+  line-height: 32px;
+}
+
+.tree__action {
+  @extend %tree-size;
+
+  padding: 0 8px;
+
+  @include rounded($rounded);
+
+  .sidebar__section--workspace & {
+    border-radius: $rounded-md;
+  }
+
+  &.tree__action--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:has(.tree__progress-percentage) {
+    padding-right: 72px;
+  }
+
+  &:not(.tree__action--disabled):hover {
+    background-color: rgba($palette-neutral-1300, 0.04);
+  }
+
+  &.tree__action--highlighted {
+    background-color: rgba($palette-neutral-1300, 0.04);
+  }
+
+  &.tree__action--error {
+    background-color: $palette-red-50;
+
+    &:not(.tree__action--disabled):hover {
+      background-color: $palette-red-100;
+    }
+  }
+
+  .tree__item.active &:hover {
+    background-color: transparent;
+  }
+
+  &.tree__action--has-options,
+  &.tree__action--has-counter,
+  &.tree__action--has-right-icon {
+    padding-right: 32px;
+  }
+}
+
+.tree__link {
+  @extend %tree-size;
+
+  color: $palette-neutral-900;
+
+  @include flex-align-items(8px);
+
+  .sidebar__section--workspace & {
+    height: 30px;
+    line-height: 20px;
+    font-size: 13px;
+  }
+
+  .tree__action--deactivated & {
+    color: $palette-neutral-500;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &.tree__link--group {
+    font-weight: 600;
+  }
+
+  .tree__action--disabled &:hover {
+    cursor: inherit;
+  }
+
+  &--empty::before {
+    @extend %empty;
+
+    left: 24px;
+    right: 40px;
+    top: 8px;
+    height: 16px;
+    border-radius: 16px;
+  }
+}
+
+.tree__link-text {
+  @extend %ellipsis;
+
+  min-width: 0;
+  color: $palette-neutral-900;
+  font-weight: 500;
+
+  .active &,
+  .sidebar__section--workspace
+    .tree__action:is(
+      .tree__action--highlighted,
+      :hover:not(.tree__action--disabled)
+    )
+    & {
+    color: $palette-neutral-1200;
+  }
+}
+
+.tree__progress-percentage {
+  display: inline-block;
+  position: absolute;
+  right: 35px;
+  color: $color-primary-500;
+}
+
+.tree__icon {
+  @extend %tree-size;
+
+  text-align: center;
+  color: $palette-neutral-700;
+  font-size: 16px;
+
+  .sidebar__section--workspace & {
+    line-height: 1;
+  }
+
+  .active &,
+  .sidebar__section--workspace
+    .tree__action:is(
+      .tree__action--highlighted,
+      :hover:not(.tree__action--disabled)
+    )
+    & {
+    color: $palette-neutral-1200;
+  }
+}
+
+.tree__error-icon {
+  flex-shrink: 0;
+  color: $palette-red-700;
+  font-size: 14px;
+}
+
+.tree__icon-right {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+%tree-sub-size {
+  line-height: 32px;
+  height: 32px;
+}
+
+.tree__subs {
+  position: relative;
+  list-style: none;
+  padding: 0 0 2px;
+  margin: 0;
+
+  .sidebar__section--workspace & {
+    padding: 0;
+
+    &:has(> .tree__sub)::before {
+      content: '';
+      position: absolute;
+      inset: 2px auto 2px 15.5px;
+      border-left: 1px solid $palette-neutral-200;
+      pointer-events: none;
+    }
+  }
+}
+
+.tree__sub {
+  @extend %tree-sub-size;
+
+  position: relative;
+  margin: 2px 0 0 21px;
+
+  @include rounded($rounded-md);
+
+  &:hover,
+  &.active {
+    background-color: rgba($palette-neutral-1300, 0.04);
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+  }
+
+  &::before {
+    height: 32px;
+    border-right: 1px solid $palette-neutral-200;
+
+    .sidebar__section--workspace & {
+      display: none;
+    }
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 2px;
+
+    &::before {
+      height: 34px;
+    }
+  }
+
+  .sidebar__section--workspace & {
+    height: 30px;
+    margin: 0 0 0 24px;
+  }
+}
+
+.tree__subs:not(:last-of-type) {
+  padding: 0;
+
+  & .tree__sub:last-child::before {
+    height: 28px;
+  }
+}
+
+.tree__sub-link {
+  @extend %tree-sub-size;
+  @extend %ellipsis;
+
+  color: $palette-neutral-900;
+  font-weight: 500;
+  padding: 0 32px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .sidebar__section--workspace & {
+    height: 30px;
+    line-height: 20px;
+    padding-left: 8px;
+    font-size: 12px;
+  }
+
+  &:hover {
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .active > & {
+    color: $palette-neutral-1200;
+  }
+
+  .sidebar__section--workspace
+    .tree__sub:hover
+    > &:not(.tree__sub-link--disabled) {
+    color: $palette-neutral-1200;
+  }
+
+  /* stylelint-disable-next-line */
+  &--empty::before {
+    @extend %empty;
+
+    left: 32px;
+    right: 40px;
+    top: 8px;
+    height: 14px;
+    border-radius: 14px;
+  }
+}
+
+.tree__sub-link--loading {
+  @include loading(14px);
+  @include absolute(9px, 9px, auto, auto);
+}
+
+.tree__sub-link--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+
+  &:hover {
+    color: $color-neutral-900;
+    opacity: 0.6;
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+}
+
+.tree__sub-add {
+  display: inline-block;
+  margin: 10px 0 10px 6px;
+  line-height: 17px;
+  font-size: 12px;
+  font-weight: 500;
+  color: $palette-neutral-900;
+
+  .sidebar__section--workspace & {
+    margin: 0 0 0 24px;
+    height: 30px;
+    padding: 0 8px;
+    line-height: 20px;
+
+    @include flex-align-items(8px);
+    @include rounded($rounded-md);
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: $palette-neutral-1200;
+
+    .sidebar__section--workspace & {
+      background-color: rgba($palette-neutral-1300, 0.04);
+    }
+  }
+}
+
+.tree__sub-add-icon {
+  font-size: 16px;
+  color: $palette-neutral-600;
+
+  .sidebar__section--workspace & {
+    color: $palette-neutral-700;
+  }
+
+  .tree__sub-add:hover & {
+    color: $palette-neutral-1200;
+  }
+}
+
+.tree__right-icon,
+%tree-right-icon {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  max-height: 32px;
+  width: 32px;
+  color: $color-neutral-700;
+  font-size: 16px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  :hover > & {
+    display: flex;
+  }
+
+  .tree__item--loading > .tree__action > & {
+    display: none;
+  }
+}
+
+.tree__options {
+  @extend %tree-right-icon;
+
+  color: $color-neutral-500;
+  cursor: pointer;
+
+  .sidebar__section--workspace & {
+    inset: 5px 4px auto auto;
+    width: 20px;
+    height: 20px;
+    color: $palette-neutral-700;
+  }
+
+  &:hover {
+    color: $color-neutral-900;
+
+    .sidebar__section--workspace & {
+      color: $palette-neutral-1200;
+    }
+  }
+}
+
+.tree__counter {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  .sidebar__section--workspace & {
+    top: 6px;
+  }
+
+  .tree__action--has-options:hover > &,
+  .tree__action--has-options:focus-within > &,
+  .tree__item--loading > .tree__action > & {
+    display: none;
+  }
+}
+
+.tree__heading {
+  display: flex;
+  margin: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tree__heading-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $palette-neutral-900;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 11px;
+  cursor: pointer;
+
+  @include flex-align-items(2px, inline-flex);
+
+  &:hover {
+    color: $palette-neutral-1200;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $palette-blue-500;
+    outline-offset: 2px;
+  }
+}
+
+.tree__heading-chevron {
+  display: grid;
+  color: $palette-neutral-700;
+  font-size: 14px;
+  line-height: 1;
+
+  > i {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 150ms $tree-group-ease;
+  }
+
+  .tree__heading-name[aria-expanded='true']:is(:hover, :focus-visible)
+    > &
+    > .iconoir-nav-arrow-down,
+  .tree__heading-name[aria-expanded='false'] > & > .iconoir-nav-arrow-right {
+    opacity: 1;
+  }
+}
+
+.tree__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: grid-template-rows $tree-group-duration $tree-group-ease;
+
+  // Keep the starting height when a leaving panel becomes inert.
+  &:is(
+    .tree__group--collapsed,
+    [inert]:not(.tree-group-leave-from),
+    .tree-group-enter-from
+  ) {
+    grid-template-rows: 0fr;
+  }
+}
+
+.tree__group-content {
+  min-height: 0;
+  transition:
+    opacity $tree-group-duration $tree-group-ease,
+    filter $tree-group-duration $tree-group-ease,
+    overflow 0s linear $tree-group-duration;
+  transition-behavior: allow-discrete;
+
+  .tree__group:is(
+      .tree__group--collapsed,
+      [inert]:not(.tree-group-leave-from),
+      .tree-group-enter-from
+    )
+    > & {
+    overflow: clip;
+    opacity: 0;
+    filter: blur(2px);
+    transition-property: opacity, filter;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree__group,
+  .tree__group-content,
+  .tree__heading-chevron > i {
+    transition: none;
+  }
+}
+
+.tree__heading-add {
+  color: $palette-neutral-700;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+
+  &:hover {
+    text-decoration: none;
+    color: $palette-neutral-1200;
+  }
+}
+
+.tree__separator {
+  border-bottom: solid 1px $palette-neutral-200;
+  margin: 8px 8px 16px;
+
+  .sidebar__section--workspace & {
+    margin-top: 10px;
+  }
+}
