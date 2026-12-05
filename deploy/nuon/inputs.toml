@@ -1,0 +1,44 @@
+# inputs
+[[group]]
+name         = "admin"
+display_name = "Admin"
+description  = "Baserow's first account, its instance admin."
+
+[[input]]
+name         = "admin_email"
+display_name = "Admin email"
+description  = "The email the instance admin signs in with. The password is generated and kept in your AWS Secrets Manager."
+group        = "admin"
+type         = "string"
+required     = true
+sensitive    = false
+
+[[group]]
+name         = "access"
+display_name = "Access"
+description  = "Who can reach Baserow."
+
+[[input]]
+name         = "allowed_cidrs"
+display_name = "Allowed IP ranges"
+description  = "IPv4 ranges that may open Baserow, separated by commas. 0.0.0.0/0 lets anyone reach the sign-in page."
+group        = "access"
+type         = "string"
+default      = "0.0.0.0/0"
+required     = false
+sensitive    = false
+
+[[group]]
+name         = "size"
+display_name = "Size"
+description  = "How large the database server is."
+
+[[input]]
+name         = "db_instance_class"
+display_name = "Database server size"
+description  = "An RDS instance class. db.t4g.micro suits a small team; Baserow recommends more for heavy use."
+group        = "size"
+type         = "string"
+default      = "db.t4g.micro"
+required     = false
+sensitive    = false

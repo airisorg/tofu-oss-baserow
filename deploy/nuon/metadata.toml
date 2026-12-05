@@ -1,0 +1,22 @@
+# metadata
+version = "v1"
+
+display_name = "Baserow"
+description  = "The open-source no-code database, run in your own AWS account: Baserow's official image on ECS Fargate behind an HTTPS load balancer, with RDS PostgreSQL, an ElastiCache Valkey cache and a private S3 bucket for files."
+readme       = """
+# Baserow
+
+[Baserow](https://baserow.io) is an open-source no-code database (its core is MIT-licensed). This install follows
+Baserow's own AWS guide and runs its official all-in-one image, unchanged, in your own AWS account:
+
+- one ECS Fargate task (2 vCPU, 4 GB) in private subnets, behind an Application Load Balancer with HTTPS;
+- an RDS PostgreSQL 16 database (TLS required) and an ElastiCache Valkey cache (TLS and an AUTH token), each reachable
+  only from Baserow;
+- a private S3 bucket for uploaded files, which Baserow reaches with its own role (no access keys);
+- its own address, `https://baserow.<install>.nuon.run`, with an ACM certificate.
+
+Every secret is generated in your account at install and kept in your AWS Secrets Manager.
+
+Sign in with the admin email you gave and the password in Secrets Manager under `<install id>/admin_password`. Open
+sign-up is turned off; invite your team from Baserow's admin settings.
+"""

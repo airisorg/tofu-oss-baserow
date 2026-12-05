@@ -1,0 +1,17 @@
+# Baserow's Valkey cache on ElastiCache, with TLS and the AUTH token the setup stack generated.
+name              = "cache"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+deploy_timeout    = "45m"
+max_auto_retries  = 2
+
+[public_repo]
+repo      = "airisorg/tofu-oss-baserow"
+directory = "deploy/nuon/terraform/cache"
+branch    = "main"
+
+[vars]
+install_id            = "{{.nuon.install.id}}"
+region                = "{{.nuon.install_stack.outputs.region}}"
+vpc_id                = "{{.nuon.install_stack.outputs.vpc_id}}"
+auth_token_secret_arn = "{{.nuon.install_stack.outputs.redis_auth_token_arn}}"

@@ -1,0 +1,29 @@
+type                 = "provision"
+name                 = "{{.nuon.install.id}}-provision"
+display_name         = "Provision role"
+description          = "Builds Baserow and the install's base parts: its DNS zones and image registry, the database, cache and files bucket, the load balancer and certificate, and the ECS service. It may change only parts named or tagged for this install, and it alone may create the app's permissions boundary, once."
+permissions_boundary = "./boundary.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-pack-base"
+contents = "./pack-base.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-pack-edge"
+contents = "./pack-edge.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-pack-ecs"
+contents = "./pack-ecs.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-pack-rds"
+contents = "./pack-rds.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-pack-data"
+contents = "./pack-data.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-baserow-provision-create-app-boundary"
+contents = "./create-app-boundary.json"

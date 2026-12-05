@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TheInstallDatabase",
+      "Effect": "Allow",
+      "Action": "rds:*",
+      "Resource": [
+        "arn:aws:rds:*:*:db:baserow-{{.nuon.install.id}}",
+        "arn:aws:rds:*:*:pg:baserow-{{.nuon.install.id}}",
+        "arn:aws:rds:*:*:subgrp:baserow-{{.nuon.install.id}}"
+      ]
+    },
+    {
+      "Sid": "DefaultOptionGroupAndBackupsOfTheDatabase",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:DeleteDBInstanceAutomatedBackup",
+        "rds:ModifyDBInstance"
+      ],
+      "Resource": [
+        "arn:aws:rds:*:*:og:default:*",
+        "arn:aws:rds:*:*:auto-backup:*"
+      ]
+    },
+    {
+      "Sid": "ReadTheGeneratedDatabaseAndCacheSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:*:*:secret:{{.nuon.install.id}}/db_password-*",
+        "arn:aws:secretsmanager:*:*:secret:{{.nuon.install.id}}/redis_auth_token-*"
+      ]
+    }
+  ]
+}

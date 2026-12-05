@@ -1,0 +1,9 @@
+# Baserow's official all-in-one image, unchanged. Nuon copies it into the install's own ECR repository, so the
+# customer's tasks never pull from Docker Hub. 3.0.0 is the image index
+# sha256:091db03b9022f0edcd79ebe2fdc3eafd470f2bfaa3bf16b983a32a4ea7707d3e (amd64 and arm64), read 12-05.
+name = "img_baserow"
+type = "container_image"
+
+[public]
+image_url = "baserow/baserow"
+tag       = "3.0.0"

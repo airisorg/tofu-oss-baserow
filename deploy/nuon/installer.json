@@ -1,0 +1,11 @@
+{
+  "name": "Baserow",
+  "description": "The open-source no-code database that runs in your own AWS account. Your data never leaves it.",
+  "slug": "baserow",
+  "homepage_url": "https://baserow.io",
+  "documentation_url": "https://github.com/airisorg/tofu-oss-baserow/blob/main/TOFU.md",
+  "github_url": "https://github.com/airisorg/tofu-oss-baserow",
+  "post_install_markdown": "## Baserow is running\n\nOpen Baserow and sign in with the admin email you gave. The password was generated in your AWS account: open AWS Secrets Manager and read the secret `<install id>/admin_password`.\n\nOpen sign-up is off. Invite your team from Baserow's settings.",
+  "copyright_markdown": "Baserow is © Baserow B.V. Its core is licensed under the MIT licence; premium and enterprise features have their own licences and stay inactive without a key.",
+  "footer_markdown": "[Source](https://github.com/airisorg/tofu-oss-baserow) | [License](https://github.com/airisorg/tofu-oss-baserow/blob/main/LICENSE) | [Baserow docs](https://baserow.io/docs)"
+}

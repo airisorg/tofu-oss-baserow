@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TheInstallCache",
+      "Effect": "Allow",
+      "Action": "elasticache:*",
+      "Resource": [
+        "arn:aws:elasticache:*:*:replicationgroup:baserow-{{.nuon.install.id}}",
+        "arn:aws:elasticache:*:*:cluster:baserow-{{.nuon.install.id}}-*",
+        "arn:aws:elasticache:*:*:subnetgroup:baserow-{{.nuon.install.id}}",
+        "arn:aws:elasticache:*:*:parametergroup:default.*",
+        "arn:aws:elasticache:*:*:user:default",
+        "arn:aws:elasticache:*:*:usergroup:*"
+      ]
+    },
+    {
+      "Sid": "TheInstallFilesBucket",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::baserow-{{.nuon.install.id}}-files",
+        "arn:aws:s3:::baserow-{{.nuon.install.id}}-files/*"
+      ]
+    }
+  ]
+}
