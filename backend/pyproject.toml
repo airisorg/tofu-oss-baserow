@@ -102,7 +102,7 @@ dependencies = [
     "opentelemetry-sdk>=1.20.0",
     "netifaces==0.11.0",
     "requests-futures>=1.1.0",
-    "httpx>=0.28.1,<1",
+    "httpx>=0.29.0,<1",
     "xlrd==2.0.2",
     "django-oauth-toolkit==3.4.1",
 ]
