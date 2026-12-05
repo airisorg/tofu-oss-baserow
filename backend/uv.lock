@@ -96,9 +96,10 @@ wheels = [
 
 [[package]]
 name = "arize-phoenix-client"
-version = "3.3.0"
+version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "certifi" },
     { name = "httpx" },
     { name = "openinference-instrumentation" },
     { name = "openinference-semantic-conventions" },
@@ -107,9 +108,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/82/2f/5c36c290feebe0b2284b5e9ebd1063d71f02774bda9845d79390652aaa65/arize_phoenix_client-3.3.0.tar.gz", hash = "sha256:583f1ac7704a8dd7eb6a8d866aeb07820ce1e599ce3bdf273840f519b9a0fe55", size = 260808, upload-time = "2026-08-22T01:43:08.765Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/28/0f/0dfd5d484cfbc24e7c0bef19fe08b275c42504d3c39d404438bd61ad3db9/arize_phoenix_client-3.8.0.tar.gz", hash = "sha256:fa1f6848581f0fdd890e0375d737fcedfcc150d7e3a80d1cbe409cda90c72546", size = 320505, upload-time = "2026-11-23T20:18:21.944Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/20/152d531d2d93afa2632f70dd68a2d64913b927f76904caf669da09a2804e/arize_phoenix_client-3.3.0-py3-none-any.whl", hash = "sha256:387009ba1cdb9999d1080afbdb75d052be2f2798771856ccc721f522e7fee784", size = 231351, upload-time = "2026-08-22T01:43:07.187Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/49/13112059c000209bbe0822d75d8b695fa0bfc0b483591115b35ca8da7df9/arize_phoenix_client-3.8.0-py3-none-any.whl", hash = "sha256:379f9bb937f0ee4d42d4447e659e2a024d17f2ba469c877e37f70f909ecb52b8", size = 275261, upload-time = "2026-11-23T20:18:20.714Z" },
 ]
 
 [[package]]
@@ -474,7 +475,7 @@ requires-dist = [
 changelog = [{ name = "typer", specifier = "==0.24.1" }]
 dev = [
     { name = "argh", specifier = "==0.31.3" },
-    { name = "arize-phoenix-client", specifier = "==3.3.0" },
+    { name = "arize-phoenix-client", specifier = "==3.8.0" },
     { name = "backports-cached-property", specifier = "==1.0.2" },
     { name = "build" },
     { name = "coverage", specifier = "==7.17.0" },
